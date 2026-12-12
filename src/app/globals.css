@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #071725;
+  --color-navy: #102a43;
+  --color-accent: #6536e8;
+  --color-accent-hover: #5328cc;
+  --color-teal: #006765;
+  --color-teal-bright: #00afac;
+  --color-mint: #00e7b9;
+  --color-surface: #f4f8f8;
+  --color-border: #dce6e8;
+  --color-muted: #4a5965;
+}
+
+:root {
+  --ink: #071725;
+  --navy: #102a43;
+  --accent: #6536e8;
+  --accent-hover: #5328cc;
+  --teal: #006765;
+  --mint: #00e7b9;
+  --surface: #f4f8f8;
+  --border: #dce6e8;
+  --muted: #4a5965;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+/* Crisp architectural grid texture for dark engineering hero & advisor surfaces */
+.bg-engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(7, 23, 37, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 23, 37, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Accessible visible focus states */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0 0 8px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+

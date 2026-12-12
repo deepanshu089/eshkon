@@ -157,15 +157,12 @@ export function SolutionAdvisorClient() {
         className="lg:col-span-5 rounded-2xl border border-border bg-white p-6 sm:p-8 shadow-sm space-y-5"
       >
         <div>
-          <p className="font-mono text-xs uppercase tracking-wider text-teal font-semibold mb-1.5">
-            Step 1 — Requirement Context
-          </p>
           <h2 className="text-xl font-bold text-ink">
             Describe what needs to move
           </h2>
           <p className="text-sm text-muted mt-1">
             Do not include confidential credentials or customer PII. High-level
-            constraints are enough to generate your brief.
+            constraints are enough.
           </p>
         </div>
 
@@ -365,25 +362,22 @@ export function SolutionAdvisorClient() {
                 fallbacks.
               </p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-ink">
+            <ul className="space-y-2.5 text-sm text-ink border-t border-border pt-5">
               {[
                 "Recommended primary & alternative model",
                 "Phased roadmap & indicative team shape",
                 "Explicit assumptions, risks & dependencies",
                 "Targeted discovery call questions",
               ].map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-2 rounded-lg border border-border bg-white px-3.5 py-2.5 font-medium"
-                >
+                <li key={item} className="flex items-center gap-2.5 font-medium">
                   <CheckCircle2
                     className="h-4 w-4 text-teal shrink-0"
                     aria-hidden="true"
                   />
                   <span>{item}</span>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ) : (
           <div

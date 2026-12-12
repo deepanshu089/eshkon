@@ -3,13 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
-import {
-  ArrowUpRight,
-  ChevronDown,
-  Menu,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { EshkonLogo } from "@/components/EshkonLogo";
 import { SERVICES } from "@/data/eshkon";
 
@@ -65,7 +59,6 @@ export function SiteHeader() {
           aria-label="Primary navigation"
           className="hidden lg:flex items-center gap-1"
         >
-          {/* Services Dropdown */}
           <div className="relative">
             <button
               type="button"
@@ -91,10 +84,10 @@ export function SiteHeader() {
             </button>
 
             {servicesOpen && (
-              <div className="absolute left-0 top-full mt-2 w-[460px] rounded-xl border border-border bg-white p-4 shadow-xl">
+              <div className="absolute left-0 top-full mt-2 w-[440px] rounded-xl border border-border bg-white p-4 shadow-xl">
                 <div className="mb-2 flex items-center justify-between border-b border-border pb-2">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
-                    Delivery Models & Capabilities
+                    Delivery Models
                   </span>
                   <Link
                     href="/services"
@@ -104,22 +97,22 @@ export function SiteHeader() {
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
-                <div className="grid grid-cols-1 gap-1">
+                <div className="grid grid-cols-1 gap-0.5">
                   {SERVICES.map((svc) => (
                     <Link
                       key={svc.slug}
                       href={`/services/${svc.slug}`}
-                      className="flex items-start justify-between rounded-lg px-3 py-2.5 hover:bg-surface transition-colors"
+                      className="flex items-center justify-between rounded-lg px-3 py-2 hover:bg-surface transition-colors"
                     >
                       <div>
                         <p className="text-sm font-semibold text-ink">
                           {svc.name}
                         </p>
-                        <p className="text-xs text-muted line-clamp-1">
-                          {svc.ownershipBadge} — {svc.idealTeamShape}
+                        <p className="text-xs text-muted">
+                          {svc.ownershipBadge}
                         </p>
                       </div>
-                      <span className="ml-3 shrink-0 rounded bg-surface px-2 py-0.5 font-mono text-[10px] font-medium text-teal border border-border">
+                      <span className="ml-3 shrink-0 font-mono text-[11px] font-medium text-teal">
                         {svc.categoryLabel}
                       </span>
                     </Link>
@@ -131,14 +124,13 @@ export function SiteHeader() {
 
           <Link
             href="/advisor"
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+            className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
               pathname === "/advisor"
                 ? "text-accent bg-surface"
                 : "text-ink hover:text-accent hover:bg-surface/70"
             }`}
           >
-            <Sparkles className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
-            AI Solution Advisor
+            Solution Advisor
           </Link>
 
           <Link
@@ -163,7 +155,6 @@ export function SiteHeader() {
             Technologies
           </Link>
 
-          {/* Company Dropdown */}
           <div className="relative">
             <button
               type="button"
@@ -189,44 +180,34 @@ export function SiteHeader() {
             </button>
 
             {companyOpen && (
-              <div className="absolute left-0 top-full mt-2 w-60 rounded-xl border border-border bg-white p-2 shadow-xl">
+              <div className="absolute left-0 top-full mt-2 w-56 rounded-xl border border-border bg-white p-2 shadow-xl">
                 <Link
                   href="/how-we-work"
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface"
+                  className="block rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-surface"
                 >
                   How we work
-                  <span className="block text-xs text-muted font-normal">
-                    4-stage delivery rhythm
-                  </span>
                 </Link>
                 <Link
                   href="/about"
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface"
+                  className="block rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-surface"
                 >
                   About Eshkon
-                  <span className="block text-xs text-muted font-normal">
-                    Delivery philosophy & NDA standard
-                  </span>
                 </Link>
                 <Link
                   href="/admin"
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-surface border-t border-border mt-1 pt-2.5"
+                  className="block rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-surface border-t border-border mt-1 pt-2"
                 >
-                  Lead Ops Dashboard
-                  <span className="block text-xs text-muted font-normal">
-                    Protected admin portal
-                  </span>
+                  Admin Operations Demo
                 </Link>
               </div>
             )}
           </div>
         </nav>
 
-        {/* Actions */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-accent-hover transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover transition-colors"
           >
             Start a Project
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -281,10 +262,9 @@ export function SiteHeader() {
           <div className="border-t border-border pt-3 space-y-1">
             <Link
               href="/advisor"
-              className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-teal hover:bg-surface"
+              className="block rounded-lg px-2 py-2 text-sm font-semibold text-teal hover:bg-surface"
             >
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-              AI Solution Advisor
+              Solution Advisor
             </Link>
             <Link
               href="/industries"
@@ -314,7 +294,7 @@ export function SiteHeader() {
               href="/admin"
               className="block rounded-lg px-2 py-2 text-sm font-medium text-muted hover:bg-surface"
             >
-              Admin Lead Dashboard
+              Admin Operations Demo
             </Link>
           </div>
 
@@ -332,4 +312,3 @@ export function SiteHeader() {
     </header>
   );
 }
-

@@ -2,10 +2,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
-  Compass,
   Globe2,
-  Layers,
   Lock,
   ShieldCheck,
   Sparkles,
@@ -24,15 +21,14 @@ import { MotionSection } from "@/components/MotionSection";
 export default function HomePage() {
   return (
     <>
-      {/* 1. Outcome-Oriented Hero (100% immediate SSR render — fixes AUD-01) */}
+      {/* 1. Outcome-Oriented Hero — Clean editorial split + architectural delivery diagram */}
       <section className="relative overflow-hidden bg-ink text-white bg-engineering-grid border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-xs text-mint">
-                <span className="h-2 w-2 rounded-full bg-mint" aria-hidden="true" />
+              <p className="font-mono text-xs uppercase tracking-widest text-mint font-semibold">
                 Engineering Teams & Technology Delivery Partner
-              </div>
+              </p>
 
               <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-white">
                 Build.{" "}
@@ -47,7 +43,7 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href="/advisor"
-                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm hover:bg-accent-hover transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-accent-hover transition-colors"
                 >
                   <Sparkles className="h-4 w-4 text-mint" aria-hidden="true" />
                   Launch AI Solution Advisor
@@ -61,7 +57,6 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* Verified Credibility Strip (AUD-11) */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/15 pt-6 text-xs text-slate-300">
                 <div className="flex items-start gap-2.5">
                   <Lock className="h-4 w-4 text-mint shrink-0 mt-0.5" aria-hidden="true" />
@@ -87,82 +82,78 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Interactive Decision Card on Right */}
+            {/* Right: Architectural Ownership Boundary Blueprint (non-redundant visual anchor) */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-white/15 bg-navy/85 p-6 sm:p-7 shadow-2xl space-y-5">
+              <div className="rounded-2xl border border-white/15 bg-navy/90 p-6 sm:p-7 space-y-5">
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-mint font-semibold">
-                    Quick Model Selector
+                    Delivery Operating Matrix
                   </span>
                   <span className="font-mono text-[11px] text-slate-300">
-                    3 Intent Paths
+                    Ownership Clarity
                   </span>
                 </div>
 
-                <div className="space-y-3">
-                  <Link
-                    href="/services/it-staff-augmentation"
-                    className="block rounded-xl border border-white/10 bg-white/5 p-4 hover:border-mint/60 transition-colors"
-                  >
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-mint">
-                      01 · Strengthen an existing team
+                {/* Precision SVG Ownership Spectrum */}
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between font-mono text-[11px]">
+                      <span className="text-white font-semibold">Client-Directed Capacity</span>
+                      <span className="text-mint">Staff Aug · Dedicated Teams</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-white/10 overflow-hidden flex">
+                      <div className="w-3/4 bg-mint" />
+                      <div className="w-1/4 bg-accent" />
+                    </div>
+                    <p className="text-[11px] text-slate-300">
+                      Your leaders own backlog &amp; sprints; Eshkon sustains vetted engineering fit.
                     </p>
-                    <p className="text-sm font-bold text-white mt-1">
-                      IT Staff Augmentation & Dedicated Teams
-                    </p>
-                    <p className="text-xs text-slate-300 mt-1">
-                      Your engineering leaders own the roadmap; Eshkon matches
-                      vetted specialists or cohesive squads.
-                    </p>
-                  </Link>
+                  </div>
 
-                  <Link
-                    href="/services/delivery-pods"
-                    className="block rounded-xl border border-white/10 bg-white/5 p-4 hover:border-mint/60 transition-colors"
-                  >
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-mint">
-                      02 · Deliver a defined initiative
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between font-mono text-[11px]">
+                      <span className="text-white font-semibold">Bounded Outcome Delivery</span>
+                      <span className="text-mint">Delivery Pods · Web &amp; App</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-white/10 overflow-hidden flex">
+                      <div className="w-1/3 bg-mint" />
+                      <div className="w-2/3 bg-accent" />
+                    </div>
+                    <p className="text-[11px] text-slate-300">
+                      Your org owns product acceptance; Eshkon carries execution, QA &amp; release.
                     </p>
-                    <p className="text-sm font-bold text-white mt-1">
-                      Delivery Pods & Web / App Development
-                    </p>
-                    <p className="text-xs text-slate-300 mt-1">
-                      Eshkon carries execution accountability, QA, and release
-                      readiness inside a clear boundary.
-                    </p>
-                  </Link>
+                  </div>
 
-                  <Link
-                    href="/services/ai-technology-enablement"
-                    className="block rounded-xl border border-white/10 bg-white/5 p-4 hover:border-mint/60 transition-colors"
-                  >
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-mint">
-                      03 · Test what to build next
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between font-mono text-[11px]">
+                      <span className="text-white font-semibold">Evidence Before Investment</span>
+                      <span className="text-mint">Product Eng · AI Pilots</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-white/10 overflow-hidden flex">
+                      <div className="w-1/2 bg-mint" />
+                      <div className="w-1/2 bg-accent" />
+                    </div>
+                    <p className="text-[11px] text-slate-300">
+                      Jointly validate feasibility &amp; working increments before scaling spend.
                     </p>
-                    <p className="text-sm font-bold text-white mt-1">
-                      Product Engineering & AI Enablement
-                    </p>
-                    <p className="text-xs text-slate-300 mt-1">
-                      Prove practical product value or run a controlled AI pilot
-                      before committing broader spend.
-                    </p>
-                  </Link>
+                  </div>
                 </div>
 
-                <Link
-                  href="/advisor"
-                  className="flex items-center justify-between rounded-lg bg-white px-4 py-3 text-xs sm:text-sm font-bold text-ink hover:bg-mint transition-colors"
-                >
-                  <span>Unsure which fits? Get a structured AI brief</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </Link>
+                <div className="flex items-center gap-4 border-t border-white/10 pt-3 font-mono text-[11px] text-slate-300">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-mint" /> Client Control
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-accent" /> Eshkon Execution
+                  </span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Service Discovery Matrix (fixes AUD-03 & AUD-13) */}
+      {/* 2. Service Discovery Matrix */}
       <section className="py-16 sm:py-20 bg-surface border-b border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionSection>
@@ -175,16 +166,15 @@ export default function HomePage() {
                   What needs to move?
                 </h2>
                 <p className="text-base text-muted mt-3 leading-relaxed">
-                  Start with the business outcome, how much certainty exists,
-                  and who should direct day-to-day delivery. Filter by intent to
-                  compare Eshkon&apos;s six verified models.
+                  Filter by business objective to compare Eshkon&apos;s six
+                  verified delivery models.
                 </p>
               </div>
               <Link
                 href="/services"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline shrink-0"
               >
-                Full services comparison
+                Full comparison table
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
@@ -194,12 +184,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Business Outcomes & Verified Credibility */}
+      {/* 3. Why Eshkon — Editorial Hairline List (breaks repetitive card-grid monotony) */}
       <section className="py-16 sm:py-20 bg-white border-b border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionSection>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
-              <div className="lg:col-span-5 space-y-4">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
+              <div className="lg:col-span-5 space-y-5">
                 <p className="font-mono text-xs uppercase tracking-widest text-teal font-semibold">
                   Why Eshkon
                 </p>
@@ -211,8 +201,8 @@ export default function HomePage() {
                   retained product context—built around the work itself, not
                   simply filling seats.
                 </p>
-                <div className="rounded-xl border border-border bg-surface p-5">
-                  <p className="font-mono text-xs font-bold uppercase tracking-wider text-teal mb-1.5">
+                <div className="border-l-2 border-teal pl-4 py-1">
+                  <p className="font-mono text-xs font-bold uppercase tracking-wider text-teal mb-1">
                     Confidentiality Standard
                   </p>
                   <p className="text-sm text-ink leading-relaxed">
@@ -221,42 +211,44 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="lg:col-span-7 divide-y divide-border border-y border-border">
                 {[
                   {
-                    tag: "01 · FIT",
+                    num: "01",
                     title: "Fit before placement",
                     body: "We examine your codebase context, seniority needs, and collaboration rhythm before proposing engineers or team shapes.",
                   },
                   {
-                    tag: "02 · CLARITY",
+                    num: "02",
                     title: "Clarity throughout delivery",
                     body: "Every model defines what your leaders retain and what Eshkon owns—preventing silent scope drift or split accountability.",
                   },
                   {
-                    tag: "03 · CONTINUITY",
-                    title: "Flexible without losing context",
+                    num: "03",
+                    title: "Flexible without losing continuity",
                     body: "Scale capacity up or refine role mix as priorities evolve while retaining domain memory inside the engagement.",
                   },
                   {
-                    tag: "04 · ACCESS",
+                    num: "04",
                     title: "Direct to the builders",
                     body: "Work directly with the engineers and delivery leads executing the work—never buffered behind layers of account managers.",
                   },
                 ].map((item) => (
                   <div
-                    key={item.tag}
-                    className="rounded-xl border border-border bg-white p-6"
+                    key={item.num}
+                    className="py-5 sm:py-6 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6"
                   >
-                    <p className="font-mono text-xs font-semibold text-teal mb-2">
-                      {item.tag}
-                    </p>
-                    <h3 className="text-lg font-bold text-ink mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-muted leading-relaxed">
-                      {item.body}
-                    </p>
+                    <span className="font-mono text-xs font-bold text-teal shrink-0 w-10">
+                      {item.num}
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-bold text-ink">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-muted leading-relaxed mt-1">
+                        {item.body}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -265,11 +257,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Delivery Methodology */}
+      {/* 4. Delivery Methodology — Connected Horizontal Step Rail */}
       <section className="py-16 sm:py-20 bg-surface border-b border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionSection>
-            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-10">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-12">
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest text-teal font-semibold mb-2">
                   How We Work
@@ -287,37 +279,21 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {DELIVERY_METHODOLOGY.map((stage) => (
-                <div
-                  key={stage.step}
-                  className="rounded-xl border border-border bg-white p-6 flex flex-col justify-between"
-                >
-                  <div>
-                    <span className="font-mono text-xs font-bold text-accent">
-                      STEP {stage.step}
-                    </span>
-                    <h3 className="text-lg font-bold text-ink mt-2 mb-2">
-                      {stage.title}
-                    </h3>
-                    <p className="text-sm text-muted leading-relaxed mb-4">
-                      {stage.description}
-                    </p>
-                  </div>
-                  <div className="border-t border-border pt-3 space-y-1">
-                    {stage.outputs.map((out) => (
-                      <p
-                        key={out}
-                        className="flex items-center gap-1.5 text-xs font-medium text-ink"
-                      >
-                        <CheckCircle2
-                          className="h-3.5 w-3.5 text-teal shrink-0"
-                          aria-hidden="true"
-                        />
-                        {out}
-                      </p>
-                    ))}
-                  </div>
+                <div key={stage.step} className="relative pt-6 border-t-2 border-ink/15">
+                  <span className="absolute -top-3 left-0 inline-flex items-center rounded bg-ink px-2 py-0.5 font-mono text-[11px] font-bold text-mint">
+                    {stage.step}
+                  </span>
+                  <h3 className="text-lg font-bold text-ink mb-2">
+                    {stage.title}
+                  </h3>
+                  <p className="text-sm text-muted leading-relaxed mb-4">
+                    {stage.description}
+                  </p>
+                  <p className="font-mono text-[11px] text-teal font-medium">
+                    {stage.outputs.join(" · ")}
+                  </p>
                 </div>
               ))}
             </div>
@@ -325,7 +301,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Technology Capabilities */}
+      {/* 5. Technology Capabilities — Architectural Ledger Grid */}
       <section className="py-16 sm:py-20 bg-white border-b border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionSection>
@@ -337,45 +313,30 @@ export default function HomePage() {
                 <h2 className="text-3xl sm:text-4xl font-bold text-ink">
                   Modern stacks chosen for maintainability.
                 </h2>
-                <p className="text-base text-muted mt-2">
-                  We select tools around your users, existing architecture, and
-                  long-term team ownership—never novelty alone.
-                </p>
               </div>
               <Link
                 href="/technologies"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
               >
-                Explore full technology system
+                Explore full stack
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-border">
               {TECHNOLOGY_PILLARS.map((pillar) => (
                 <div
                   key={pillar.id}
-                  className="rounded-xl border border-border bg-surface/60 p-6 space-y-4"
+                  className="border-r border-b border-border p-6 space-y-3"
                 >
-                  <div>
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal">
-                      {pillar.label}
-                    </span>
-                    <h3 className="text-lg font-bold text-ink mt-1">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-xs text-muted mt-1">{pillar.subtitle}</p>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {pillar.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md border border-border bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-ink"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal">
+                    {pillar.label}
+                  </span>
+                  <h3 className="text-lg font-bold text-ink">{pillar.title}</h3>
+                  <p className="text-xs text-muted">{pillar.subtitle}</p>
+                  <p className="pt-2 font-mono text-xs text-ink leading-relaxed">
+                    {pillar.stack.join(" · ")}
+                  </p>
                 </div>
               ))}
             </div>
@@ -388,10 +349,9 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-mint/30 bg-mint/10 px-3 py-1 font-mono text-xs text-mint">
-                <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+              <p className="font-mono text-xs uppercase tracking-widest text-mint font-semibold">
                 Intelligent Client Scoping
-              </div>
+              </p>
               <h2 className="text-3xl sm:text-4xl font-bold text-white">
                 Not sure which delivery model fits your constraints?
               </h2>
@@ -399,8 +359,7 @@ export default function HomePage() {
                 Describe your bottleneck, budget envelope, timeline, and current
                 engineering capacity. Eshkon&apos;s AI Solution Advisor returns
                 a structured, non-binding Project Brief—grounded strictly in our
-                six verified engagement models—with phases, risks, and discovery
-                questions.
+                six verified engagement models.
               </p>
               <div className="pt-2">
                 <Link
@@ -444,53 +403,53 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Executive FAQ */}
-      <section className="py-16 sm:py-20 bg-white border-b border-border">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
+      {/* 7. Executive FAQ + Streamlined Final Conversion */}
+      <section className="py-16 sm:py-20 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-widest text-teal font-semibold mb-2">
               Common Questions
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-ink">
+            <h2 className="text-3xl font-bold text-ink mb-8">
               Clarity before the first discovery call.
             </h2>
+            <FaqAccordion items={EXECUTIVE_FAQS} />
           </div>
-          <FaqAccordion items={EXECUTIVE_FAQS} />
-        </div>
-      </section>
 
-      {/* 8. Final Conversion Section */}
-      <section className="py-16 sm:py-20 bg-surface">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-teal font-semibold">
-            Start a Conversation
-          </p>
-          <h2 className="text-3xl sm:text-5xl font-bold text-ink">
-            Ready to strengthen your technology delivery?
-          </h2>
-          <p className="text-base sm:text-lg text-muted max-w-2xl mx-auto">
-            Tell us what you are building, where delivery is constrained, or
-            which capabilities you need. No finished specification required.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-accent-hover transition-colors"
-            >
-              Start a Project Enquiry
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/advisor"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-6 py-3.5 text-sm sm:text-base font-semibold text-ink hover:border-ink/40 transition-colors"
-            >
-              <Layers className="h-4 w-4 text-teal" aria-hidden="true" />
-              Try AI Solution Advisor
-            </Link>
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-border bg-surface p-8 space-y-5">
+              <p className="font-mono text-xs uppercase tracking-widest text-teal font-semibold">
+                Start a Conversation
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-ink">
+                Ready to strengthen your technology delivery?
+              </h2>
+              <p className="text-sm sm:text-base text-muted leading-relaxed">
+                Share what you are building or where delivery is constrained. No
+                finished specification required.
+              </p>
+              <div className="pt-2 space-y-3">
+                <Link
+                  href="/contact"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white hover:bg-accent-hover transition-colors"
+                >
+                  Start a Project Enquiry
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <p className="text-center text-xs text-muted">
+                  Or email{" "}
+                  <a
+                    href={`mailto:${COMPANY_INFO.emails.sales}`}
+                    className="font-semibold text-ink hover:text-accent underline"
+                  >
+                    {COMPANY_INFO.emails.sales}
+                  </a>
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
     </>
   );
 }
-

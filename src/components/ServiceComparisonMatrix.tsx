@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SERVICES, type ServiceCategory } from "@/data/eshkon";
 
 const FILTERS: { id: "all" | ServiceCategory; label: string }[] = [
@@ -46,60 +46,35 @@ export function ServiceComparisonMatrix() {
         })}
       </div>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {/* Architectural hairline grid instead of nested card-inside-card boxes */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-border bg-white rounded-xl overflow-hidden shadow-xs">
         {visible.map((svc) => (
           <article
             key={svc.slug}
-            className="flex flex-col justify-between rounded-xl border border-border bg-white p-6 transition-colors hover:border-ink/35"
+            className="flex flex-col justify-between border-r border-b border-border p-6 sm:p-7 hover:bg-surface/40 transition-colors"
           >
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal">
                   {svc.categoryLabel}
                 </span>
-                <span className="rounded bg-surface px-2 py-0.5 font-mono text-[11px] text-muted border border-border">
-                  {svc.ownershipBadge}
+                <span className="font-mono text-[11px] text-muted">
+                  {svc.typicalCadence.split(" ")[0]}
                 </span>
               </div>
 
-              <h3 className="text-xl font-bold text-ink mb-2">{svc.name}</h3>
-              <p className="text-sm text-muted leading-relaxed mb-4">
-                {svc.summary}
+              <h3 className="text-xl font-bold text-ink">{svc.name}</h3>
+              <p className="text-sm text-muted leading-relaxed">
+                {svc.chooseWhen}
               </p>
 
-              <div className="rounded-lg bg-surface p-3.5 border border-border/80 mb-4">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-muted mb-1">
-                  Best when
-                </p>
-                <p className="text-xs sm:text-sm font-medium text-ink">
-                  {svc.chooseWhen}
-                </p>
-              </div>
-
-              <ul className="space-y-1.5 text-xs text-muted mb-5">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2
-                    className="h-3.5 w-3.5 text-teal shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    <strong className="text-ink">Team:</strong> {svc.idealTeamShape}
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2
-                    className="h-3.5 w-3.5 text-teal shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    <strong className="text-ink">Cadence:</strong>{" "}
-                    {svc.typicalCadence}
-                  </span>
-                </li>
-              </ul>
+              <p className="pt-1 text-xs font-medium text-ink">
+                <span className="text-muted">Ownership:</span>{" "}
+                {svc.ownershipBadge}
+              </p>
             </div>
 
-            <div className="flex items-center justify-between border-t border-border pt-4">
+            <div className="mt-6 flex items-center justify-between border-t border-border/80 pt-4">
               <Link
                 href={`/services/${svc.slug}`}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-accent transition-colors"
@@ -120,4 +95,3 @@ export function ServiceComparisonMatrix() {
     </div>
   );
 }
-
